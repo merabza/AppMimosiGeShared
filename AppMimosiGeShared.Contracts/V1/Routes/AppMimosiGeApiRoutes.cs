@@ -351,6 +351,9 @@ public static class AppMimosiGeApiRoutes
 
         // GET api/v1/salary/declarationfile?month=yyyy-MM-dd
         public const string DeclarationFile = "/declarationfile";
+
+        // GET api/v1/salary/declarationxmlfile?month=yyyy-MM-dd
+        public const string DeclarationXmlFile = "/declarationxmlfile";
     }
 
     public static class AcademicYearsRoute

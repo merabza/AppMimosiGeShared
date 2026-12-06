@@ -229,7 +229,8 @@ public static class GroupOrderErrors
     public static Error ExportFileWriteFailed =>
         Error.Failure(nameof(ExportFileWriteFailed), "ბრძანებების ფაილი ვერ ჩაიწერა, ამიტომ არაფერი წაშლილა");
 
-    public static Error ExportFileNotFound => Error.NotFound(nameof(ExportFileNotFound), "ბრძანებების ფაილი ვერ მოიძებნა");
+    public static Error ExportFileNotFound =>
+        Error.NotFound(nameof(ExportFileNotFound), "ბრძანებების ფაილი ვერ მოიძებნა");
 
     //D185: გადათამაშებისას გვიანდელი ბრძანება აღარ ესადაგება. orderNumber: ამ ბრძანების ნომერი („26.15")
     public static Error OrderNoLongerFits(string orderNumber)
