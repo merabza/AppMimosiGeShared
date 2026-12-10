@@ -356,6 +356,33 @@ public static class AppMimosiGeApiRoutes
         public const string DeclarationXmlFile = "/declarationxmlfile";
     }
 
+    //ხელფასის ბრძანებები (D223–D230): მენიუს პუნქტი salaryOrders (Admin, Accountant)
+    public static class SalaryOrdersRoute
+    {
+        public const string SalaryOrdersBase = "/salaryorders";
+
+        // GET api/v1/salaryorders
+        public const string List = "";
+
+        // GET api/v1/salaryorders/formlookups
+        public const string FormLookups = "/formlookups";
+
+        // GET api/v1/salaryorders/{orderId:int}
+        public const string GetOne = "/{orderId:int}";
+
+        // GET api/v1/salaryorders/{orderId:int}/print
+        public const string Print = "/{orderId:int}/print";
+
+        // POST api/v1/salaryorders
+        public const string Create = "";
+
+        // PUT api/v1/salaryorders/{orderId:int}
+        public const string Update = "/{orderId:int}";
+
+        // DELETE api/v1/salaryorders/{orderId:int}
+        public const string Delete = "/{orderId:int}";
+    }
+
     public static class AcademicYearsRoute
     {
         // GET api/v1/academicyears

@@ -1,0 +1,19 @@
+using System;
+
+namespace AppMimosiGeShared.Contracts.V1.Requests;
+
+/// <summary>
+///     ხელფასის ბრძანების შექმნის ან შეცვლის მოთხოვნა (D223). OrderType: 1 დანიშვნა, 2 მოხსნა. დანიშვნას სჭირდება
+///     თანამშრომელი, ხელფასის სახე და დარიცხული თანხა (საპენსიოს, საშემოსავლოს და ხელზე ასაღებს სერვერი ითვლის),
+///     მოხსნას დანიშვნის ბრძანება. თარიღი ორივეს სჭირდება: დანიშვნისას პირველი ანაზღაურებადი დღე, მოხსნისას პირველი დღე
+///     ხელფასის გარეშე
+/// </summary>
+public sealed class SalaryOrderRequest
+{
+    public int OrderType { get; init; }
+    public DateTime? OrderDate { get; init; }
+    public int? TeacherContractId { get; init; }
+    public int? SalaryPartTypeId { get; init; }
+    public decimal? GrossAmount { get; init; }
+    public int? AssignmentOrderId { get; init; }
+}

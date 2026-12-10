@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using SystemTools.SharedKernel;
 
 namespace AppMimosiGeShared.Contracts.Errors;
@@ -37,4 +38,17 @@ public static class SalaryErrors
 
     public static Error DeclarationMonthIsRequired =>
         Error.Problem(nameof(DeclarationMonthIsRequired), "დეკლარაციის თვე არჩეული უნდა იყოს");
+
+    //D227
+    public static Error PartIsFromOrder =>
+        Error.Conflict(nameof(PartIsFromOrder),
+            "ბრძანებით დანიშნულ ხელფასს გამოთვლა ქმნის: ხელით ვერ შეიცვლება და ვერ წაიშლება, შეცვალეთ ბრძანება");
+
+    //D229: ბრძანების ხელფასი და იმავე სახის ხელით ჩაწერილი მდგენელი ერთად ორმაგი ხელფასი იქნებოდა
+    public static Error ManualPartDuplicatesOrder(IReadOnlyCollection<string> employees)
+    {
+        return Error.Conflict(nameof(ManualPartDuplicatesOrder),
+            "უწყისი არ დაითვლება: ამ თანამშრომლებს ბრძანებით დანიშნული ხელფასიც აქვთ და იმავე სახის ხელით ჩაწერილი " +
+            "მდგენელიც: " + string.Join("; ", employees) + ". ჯერ ხელით ჩაწერილი მდგენელი წაშალეთ");
+    }
 }
