@@ -161,6 +161,15 @@ public static class GroupErrors
             "კვირის დღე");
     }
 
+    //ოთახის დროების გადაფარვა სხვა ჯგუფთან (რეპორტი r06, D231). overlaps: გადაფარვების აღწერები რიგით, პირველი 10
+    //ჩამოითვლება
+    public static Error RoomTimesOverlap(IReadOnlyCollection<string> overlaps)
+    {
+        return Error.Conflict(nameof(RoomTimesOverlap),
+            "ჯგუფი არ შეინახება: მის ოთახში იმავე დროს სხვა ჯგუფსაც აქვს გაკვეთილი (რეპორტი „ოთახების გადაფარვა\"): " +
+            $"{OverlapsList(overlaps)}. შეასწორეთ განრიგის ოთახი, თარიღები, დრო ან კვირის დღე");
+    }
+
     //პირველი 10 გადაფარვა "; "-ით, მეტისას საერთო რაოდენობაც
     private static string OverlapsList(IReadOnlyCollection<string> overlaps)
     {
