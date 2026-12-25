@@ -47,6 +47,13 @@ public static class SalaryOrderErrors
     public static Error GrossAmountMustBePositive =>
         Error.Problem(nameof(GrossAmountMustBePositive), "დარიცხული ხელფასი დადებითი უნდა იყოს");
 
+    public static Error WorkingWeekDaysAreRequired =>
+        Error.Problem(nameof(WorkingWeekDaysAreRequired), "კვირის ერთი სამუშაო დღე მაინც მონიშნული უნდა იყოს");
+
+    public static Error WorkingWeekDaysAreInvalid =>
+        Error.Problem(nameof(WorkingWeekDaysAreInvalid),
+            "სამუშაო კვირის დღეები 1-დან (ორშაბათი) 7-მდე (კვირა) უნდა იყოს, თითო მხოლოდ ერთხელ");
+
     public static Error AssignmentIsRequired =>
         Error.Problem(nameof(AssignmentIsRequired), "მოსახსნელი დანიშვნის ბრძანება არჩეული უნდა იყოს");
 

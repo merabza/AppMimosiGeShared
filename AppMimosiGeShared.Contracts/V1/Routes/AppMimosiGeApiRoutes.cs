@@ -383,30 +383,6 @@ public static class AppMimosiGeApiRoutes
         public const string Delete = "/{orderId:int}";
     }
 
-    //კვირის დღეების ბრძანებები (AppMimosiGe#16): მენიუს პუნქტი weekDaysOrders (Admin, Accountant)
-    public static class WeekDaysOrdersRoute
-    {
-        public const string WeekDaysOrdersBase = "/weekdaysorders";
-
-        // GET api/v1/weekdaysorders
-        public const string List = "";
-
-        // GET api/v1/weekdaysorders/{orderId:int}
-        public const string GetOne = "/{orderId:int}";
-
-        // GET api/v1/weekdaysorders/{orderId:int}/print
-        public const string Print = "/{orderId:int}/print";
-
-        // POST api/v1/weekdaysorders
-        public const string Create = "";
-
-        // PUT api/v1/weekdaysorders/{orderId:int}
-        public const string Update = "/{orderId:int}";
-
-        // DELETE api/v1/weekdaysorders/{orderId:int}
-        public const string Delete = "/{orderId:int}";
-    }
-
     //უქმე დღეები (AppMimosiGe#16): მენიუს პუნქტი Holidays; თავად ცხრილს carcass-ის masterdata ემსახურება
     public static class HolidaysRoute
     {

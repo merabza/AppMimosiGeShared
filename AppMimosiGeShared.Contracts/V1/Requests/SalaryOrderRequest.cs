@@ -1,11 +1,12 @@
 using System;
+using System.Collections.Generic;
 
 namespace AppMimosiGeShared.Contracts.V1.Requests;
 
 /// <summary>
 ///     ხელფასის ბრძანების შექმნის ან შეცვლის მოთხოვნა (D223). OrderType: 1 დანიშვნა, 2 მოხსნა. დანიშვნას სჭირდება
-///     თანამშრომელი, ხელფასის სახე და დარიცხული თანხა (საპენსიოს, საშემოსავლოს და ხელზე ასაღებს სერვერი ითვლის),
-///     მოხსნას დანიშვნის ბრძანება. თარიღი ორივეს სჭირდება: დანიშვნისას პირველი ანაზღაურებადი დღე, მოხსნისას პირველი დღე
+///     თანამშრომელი, ხელფასის სახე, დარიცხული თანხა (საპენსიოს, საშემოსავლოს და ხელზე ასაღებს სერვერი ითვლის) და
+///     თანამშრომლის სამუშაო კვირის დღეები (WeekDays-ის Id: 1 = ორშაბათი … 7 = კვირა), მოხსნას დანიშვნის ბრძანება. თარიღი ორივეს სჭირდება: დანიშვნისას პირველი ანაზღაურებადი დღე, მოხსნისას პირველი დღე
 ///     ხელფასის გარეშე
 /// </summary>
 public sealed class SalaryOrderRequest
@@ -15,5 +16,6 @@ public sealed class SalaryOrderRequest
     public int? TeacherContractId { get; init; }
     public int? SalaryPartTypeId { get; init; }
     public decimal? GrossAmount { get; init; }
+    public IReadOnlyList<int>? WorkingWeekDayIds { get; init; }
     public int? AssignmentOrderId { get; init; }
 }

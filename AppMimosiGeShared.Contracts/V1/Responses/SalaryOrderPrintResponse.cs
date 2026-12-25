@@ -1,11 +1,12 @@
 using System;
+using System.Collections.Generic;
 
 namespace AppMimosiGeShared.Contracts.V1.Responses;
 
 /// <summary>
 ///     ხელფასის ბრძანების ბეჭდვის მონაცემი (D226). ორგანიზაცია და ხელმომწერი ბრძანებიდან მოდის, არა კონფიგურაციიდან.
 ///     EmployeeName "სახელი გვარი"-ა. ხელფასის სახე და თანხები დანიშვნისაა (მოხსნისას მოსახსნელი დანიშვნის);
-///     Assignment… ველები მხოლოდ მოხსნას აქვს
+///     Assignment… ველები მხოლოდ მოხსნას აქვს, WorkingWeekDayIds (1 = ორშაბათი … 7 = კვირა) კი მხოლოდ დანიშვნას
 /// </summary>
 public sealed record SalaryOrderPrintResponse(
     int Id,
@@ -23,6 +24,7 @@ public sealed record SalaryOrderPrintResponse(
     decimal Pension2,
     decimal IncomeTax,
     decimal NetAmount,
+    IReadOnlyList<int> WorkingWeekDayIds,
     string? AssignmentNumber,
     DateTime? AssignmentIssueDate,
     DateTime? AssignmentOrderDate);
