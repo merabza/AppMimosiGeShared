@@ -10,6 +10,13 @@ public static class SalaryErrors
     public static Error SalaryPartNotFound =>
         Error.NotFound(nameof(SalaryPartNotFound), "ხელფასის მდგენელი ვერ მოიძებნა");
 
+    public static Error SalaryMonthIsRequired =>
+        Error.Problem(nameof(SalaryMonthIsRequired), "ხელფასის თვე შევსებული უნდა იყოს");
+
+    //მეორე უწყისი იმავე თვის ხელფასს თავიდან დაითვლიდა
+    public static Error SalaryMonthHasHeader =>
+        Error.Conflict(nameof(SalaryMonthHasHeader), "ამ თვის ხელფასის უწყისი უკვე არსებობს");
+
     public static Error ChargeDateIsRequired =>
         Error.Problem(nameof(ChargeDateIsRequired), "დარიცხვის თარიღი შევსებული უნდა იყოს");
 

@@ -8,6 +8,7 @@ namespace AppMimosiGeShared.Contracts.V1.Responses;
 /// </summary>
 public sealed record SalaryHeaderResponse(
     int ShId,
+    DateTime ShSalaryMonth,
     DateTime ShChargeDate,
     DateTime ShTransferDate,
     List<SalaryPartResponse> Parts,

@@ -319,6 +319,9 @@ public static class AppMimosiGeApiRoutes
         // GET api/v1/salary/headers
         public const string Headers = "/headers";
 
+        // GET api/v1/salary/dates?month=yyyy-MM-dd
+        public const string Dates = "/dates";
+
         // GET api/v1/salary/formlookups
         public const string FormLookups = "/formlookups";
 
@@ -380,6 +383,30 @@ public static class AppMimosiGeApiRoutes
         public const string Update = "/{orderId:int}";
 
         // DELETE api/v1/salaryorders/{orderId:int}
+        public const string Delete = "/{orderId:int}";
+    }
+
+    //ხელფასის დარიცხვის რიცხვის ბრძანებები (AppMimosiGe#15): უფლება ხელფასის სხვა ბრძანებებისაა (salaryOrders)
+    public static class SalaryDayOrdersRoute
+    {
+        public const string SalaryDayOrdersBase = "/salarydayorders";
+
+        // GET api/v1/salarydayorders
+        public const string List = "";
+
+        // GET api/v1/salarydayorders/{orderId:int}
+        public const string GetOne = "/{orderId:int}";
+
+        // GET api/v1/salarydayorders/{orderId:int}/print
+        public const string Print = "/{orderId:int}/print";
+
+        // POST api/v1/salarydayorders
+        public const string Create = "";
+
+        // PUT api/v1/salarydayorders/{orderId:int}
+        public const string Update = "/{orderId:int}";
+
+        // DELETE api/v1/salarydayorders/{orderId:int}
         public const string Delete = "/{orderId:int}";
     }
 
