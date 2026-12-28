@@ -51,6 +51,14 @@ public static class SalaryErrors
         Error.Conflict(nameof(PartIsFromOrder),
             "ბრძანებით დანიშნულ ხელფასს გამოთვლა ქმნის: ხელით ვერ შეიცვლება და ვერ წაიშლება, შეცვალეთ ბრძანება");
 
+    //AppMimosiGe#14: შემოწმებულ გადახდას გამოთვლა არ ცვლის
+    public static Error TuitionPaymentsAreChecked(IReadOnlyCollection<string> students)
+    {
+        return Error.Conflict(nameof(TuitionPaymentsAreChecked),
+            "უწყისი არ დაითვლება: ამ მოსწავლეების ხელფასიდან დაკავებული გადახდა შემოწმებულია და უნდა შეიცვალოს: " +
+            string.Join("; ", students) + ". ჯერ გადახდას შემოწმების ნიშანი მოხსენით");
+    }
+
     //D229: ბრძანების ხელფასი და იმავე სახის ხელით ჩაწერილი მდგენელი ერთად ორმაგი ხელფასი იქნებოდა
     public static Error ManualPartDuplicatesOrder(IReadOnlyCollection<string> employees)
     {

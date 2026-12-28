@@ -11,7 +11,7 @@ public static class SalaryOrderErrors
         Error.NotFound(nameof(SalaryOrderNotFound), "ხელფასის ბრძანება ვერ მოიძებნა");
 
     public static Error OrderTypeIsInvalid =>
-        Error.Problem(nameof(OrderTypeIsInvalid), "ბრძანების სახე არასწორია: 1 დანიშვნა, 2 მოხსნა");
+        Error.Problem(nameof(OrderTypeIsInvalid), "ბრძანების სახე არასწორია: 1 დანიშვნა, 2 მოხსნა, 3 სწავლის საფასურის დაკავება");
 
     public static Error OrderTypeCannotChange =>
         Error.Problem(nameof(OrderTypeCannotChange), "ბრძანების სახე არ იცვლება");
@@ -74,6 +74,54 @@ public static class SalaryOrderErrors
     public static Error OrderSavedConcurrently =>
         Error.Conflict(nameof(OrderSavedConcurrently),
             "ბრძანება ამავე დროს სხვამაც შეინახა: გვერდი განაახლეთ და თავიდან სცადეთ");
+
+    //სწავლის საფასურის ბრძანება (AppMimosiGe#14)
+    public static Error StudentIsRequired =>
+        Error.Problem(nameof(StudentIsRequired), "მოსწავლის კონტრაქტი არჩეული უნდა იყოს");
+
+    public static Error StudentNotFound =>
+        Error.Problem(nameof(StudentNotFound), "მოსწავლის კონტრაქტი ვერ მოიძებნა");
+
+    public static Error FundingPercentIsInvalid =>
+        Error.Problem(nameof(FundingPercentIsInvalid),
+            "დაფინანსების პროცენტი 0-დან 100-მდე უნდა იყოს, არაუმეტეს 2 ათწილადით");
+
+    public static Error TuitionDateBeforeEmployeeContract =>
+        Error.Problem(nameof(TuitionDateBeforeEmployeeContract),
+            "გააქტიურების თარიღი თანამშრომლის კონტრაქტის თარიღზე ადრე ვერ იქნება");
+
+    public static Error TuitionDateAfterEmployeeContract =>
+        Error.Problem(nameof(TuitionDateAfterEmployeeContract),
+            "გააქტიურების თარიღი თანამშრომლის კონტრაქტის დასრულების თარიღზე გვიანი ვერ იქნება");
+
+    public static Error EndDateBeforeOrderDate =>
+        Error.Problem(nameof(EndDateBeforeOrderDate), "დასრულების თარიღი გააქტიურების თარიღზე ადრე ვერ იქნება");
+
+    public static Error EndDateMustBeInFuture =>
+        Error.Problem(nameof(EndDateMustBeInFuture), "დასრულების თარიღი მომავალში უნდა იყოს");
+
+    public static Error SalaryDayOrderIsRequired =>
+        Error.Problem(nameof(SalaryDayOrderIsRequired),
+            "ხელფასის დარიცხვის რიცხვი განსაზღვრული არ არის: ჯერ დარიცხვის რიცხვის ბრძანება შექმენით");
+
+    public static Error TuitionPaymentIsChecked =>
+        Error.Conflict(nameof(TuitionPaymentIsChecked),
+            "ბრძანება ვერ წაიშლება: მისით ხელფასიდან დაკავებული გადახდა უკვე შემოწმებულია");
+
+    //ბრძანება მხოლოდ მოსწავლის კონტრაქტის სასწავლო წელში მოქმედებს
+    public static Error TuitionDatesOutsideAcademicYear(DateTime startDate, DateTime lastDate)
+    {
+        return Error.Problem(nameof(TuitionDatesOutsideAcademicYear),
+            string.Create(CultureInfo.InvariantCulture,
+                $"ბრძანების თარიღები მოსწავლის კონტრაქტის სასწავლო წელში უნდა იყოს: {startDate:dd.MM.yyyy} – {lastDate:dd.MM.yyyy}"));
+    }
+
+    //ერთი მოსწავლის საფასური ერთსა და იმავე დროს ერთი ბრძანებით კავდება
+    public static Error StudentHasTuitionOrder(string orderNumber, string employeeName)
+    {
+        return Error.Conflict(nameof(StudentHasTuitionOrder),
+            $"ამ პერიოდში მოსწავლის საფასური უკვე კავდება ბრძანებით № {orderNumber} ({employeeName})");
+    }
 
     //D225: თანხა უწყისის ბადეზეა, რომ უწყისმა ბრძანების თანხა ზუსტად გადაიხადოს
     public static Error GrossAmountIsNotRounded(decimal roundedGrossAmount)

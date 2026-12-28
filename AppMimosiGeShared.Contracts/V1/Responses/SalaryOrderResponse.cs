@@ -8,6 +8,7 @@ namespace AppMimosiGeShared.Contracts.V1.Responses;
 ///     IsLocked: ბრძანებით დათვლილი რომელიმე უწყისის გადარიცხვის თარიღი წარსულშია, ამიტომ ბრძანება მხოლოდ იკითხება (D230)
 ///     WorkingWeekDayIds: დანიშვნის სამუშაო კვირის დღეები კვირის რიგით (1 = ორშაბათი … 7 = კვირა); მოხსნას და დღეების
 ///     შემოღებამდე გამოცემულ დანიშვნას ცარიელი აქვს
+///     Tuition: მხოლოდ სწავლის საფასურის ბრძანებას აქვს (AppMimosiGe#14)
 /// </summary>
 public sealed record SalaryOrderResponse(
     int Id,
@@ -24,4 +25,5 @@ public sealed record SalaryOrderResponse(
     decimal? NetAmount,
     IReadOnlyList<int> WorkingWeekDayIds,
     int? RemovalOrderId,
-    bool IsLocked);
+    bool IsLocked,
+    SalaryOrderTuitionResponse? Tuition = null);

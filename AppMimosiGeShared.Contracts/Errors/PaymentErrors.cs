@@ -35,6 +35,11 @@ public static class PaymentErrors
         Error.Conflict(nameof(PaymentIsChecked),
             "გადახდა შემოწმებულია: მის შეცვლას ან წაშლას მხოლოდ გადახდების შემოწმების უფლების მქონე როლი შეძლებს");
 
+    //AppMimosiGe#14
+    public static Error PaymentIsFromSalary =>
+        Error.Conflict(nameof(PaymentIsFromSalary),
+            "გადახდა ხელფასიდან დააკავა უწყისის გამოთვლამ: ხელით ვერ შეიცვლება და ვერ წაიშლება");
+
     public static Error FilterSortRequestIsInvalid =>
         Error.Problem(nameof(FilterSortRequestIsInvalid), "სიის ფილტრის ან დალაგების პარამეტრები არასწორია");
 }

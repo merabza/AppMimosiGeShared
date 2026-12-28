@@ -51,7 +51,7 @@ public static class StudentContractErrors
 
     public static Error StudentContractIsInUse =>
         Error.Conflict(nameof(StudentContractIsInUse),
-            "კონტრაქტის წაშლა შეუძლებელია: მას უკვე აქვს მიბმული ჯგუფი, გაკვეთილი, გადახდა ან CRM ზარი");
+            "კონტრაქტის წაშლა შეუძლებელია: მას უკვე აქვს მიბმული ჯგუფი, გაკვეთილი, გადახდა, CRM ზარი ან ხელფასის ბრძანება");
 
     public static Error FilterSortRequestIsInvalid =>
         Error.Problem(nameof(FilterSortRequestIsInvalid), "სიის ფილტრის ან დალაგების პარამეტრები არასწორია");

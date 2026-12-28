@@ -4,7 +4,8 @@ namespace AppMimosiGeShared.Contracts.V1.Responses;
 
 /// <summary>
 ///     ერთი გადახდა რედაქტირებისთვის. AcademicYearId კონტრაქტის სასწავლო წელია (ფორმის კონტრაქტების სიისთვის),
-///     StudentContractName "გვარი სახელი ნომერი"
+///     StudentContractName "გვარი სახელი ნომერი". FromSalary: გადახდა უწყისის გამოთვლამ დააკავა ხელფასიდან და ხელით
+///     არ იცვლება (AppMimosiGe#14)
 /// </summary>
 public sealed record PaymentResponse(
     int Id,
@@ -15,4 +16,5 @@ public sealed record PaymentResponse(
     decimal Amount,
     string? Document,
     int? BankAccountId,
-    bool Checked);
+    bool Checked,
+    bool FromSalary);

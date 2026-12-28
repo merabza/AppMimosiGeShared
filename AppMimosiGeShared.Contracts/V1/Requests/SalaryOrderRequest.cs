@@ -7,7 +7,8 @@ namespace AppMimosiGeShared.Contracts.V1.Requests;
 ///     ხელფასის ბრძანების შექმნის ან შეცვლის მოთხოვნა (D223). OrderType: 1 დანიშვნა, 2 მოხსნა. დანიშვნას სჭირდება
 ///     თანამშრომელი, ხელფასის სახე, დარიცხული თანხა (საპენსიოს, საშემოსავლოს და ხელზე ასაღებს სერვერი ითვლის) და
 ///     თანამშრომლის სამუშაო კვირის დღეები (WeekDays-ის Id: 1 = ორშაბათი … 7 = კვირა), მოხსნას დანიშვნის ბრძანება. თარიღი ორივეს სჭირდება: დანიშვნისას პირველი ანაზღაურებადი დღე, მოხსნისას პირველი დღე
-///     ხელფასის გარეშე
+///     ხელფასის გარეშე. OrderType 3 სწავლის საფასურის დაკავებაა (AppMimosiGe#14): სჭირდება თანამშრომელი, მოსწავლის
+///     კონტრაქტი, გააქტიურების თარიღი და დაფინანსების პროცენტი (0–100); EndDate ბოლო მოქმედი დღეა და არ არის სავალდებულო
 /// </summary>
 public sealed class SalaryOrderRequest
 {
@@ -18,4 +19,7 @@ public sealed class SalaryOrderRequest
     public decimal? GrossAmount { get; init; }
     public IReadOnlyList<int>? WorkingWeekDayIds { get; init; }
     public int? AssignmentOrderId { get; init; }
+    public int? StudentContractId { get; init; }
+    public decimal? FundingPercent { get; init; }
+    public DateTime? EndDate { get; init; }
 }
