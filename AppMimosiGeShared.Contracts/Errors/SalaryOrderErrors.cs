@@ -11,7 +11,8 @@ public static class SalaryOrderErrors
         Error.NotFound(nameof(SalaryOrderNotFound), "ხელფასის ბრძანება ვერ მოიძებნა");
 
     public static Error OrderTypeIsInvalid =>
-        Error.Problem(nameof(OrderTypeIsInvalid), "ბრძანების სახე არასწორია: 1 დანიშვნა, 2 მოხსნა, 3 სწავლის საფასურის დაკავება");
+        Error.Problem(nameof(OrderTypeIsInvalid),
+            "ბრძანების სახე არასწორია: 1 დანიშვნა, 2 მოხსნა, 3 სწავლის საფასურის დაკავება, 4 დაუბეგრავი მინიმუმი, 5 დაუბეგრავი მინიმუმის გაუქმება");
 
     public static Error OrderTypeCannotChange =>
         Error.Problem(nameof(OrderTypeCannotChange), "ბრძანების სახე არ იცვლება");
@@ -107,6 +108,27 @@ public static class SalaryOrderErrors
     public static Error TuitionPaymentIsChecked =>
         Error.Conflict(nameof(TuitionPaymentIsChecked),
             "ბრძანება ვერ წაიშლება: მისით ხელფასიდან დაკავებული გადახდა უკვე შემოწმებულია");
+
+    //დაუბეგრავი მინიმუმის ბრძანებები (AppMimosiGe#17)
+    public static Error TaxFreeAmountIsInvalid =>
+        Error.Problem(nameof(TaxFreeAmountIsInvalid),
+            "დაუბეგრავი მინიმუმი დადებითი უნდა იყოს, არაუმეტეს 2 ათწილადით");
+
+    //ინდ. მეწარმეს ხელფასიდან 20%-იანი საშემოსავლო არ უკავდება
+    public static Error TaxFreeEmployeeIsIndividualEntrepreneur =>
+        Error.Problem(nameof(TaxFreeEmployeeIsIndividualEntrepreneur),
+            "ინდივიდუალურ მეწარმეზე დაუბეგრავი მინიმუმის ბრძანება არ გამოიცემა: უწყისი მას საშემოსავლოს არ უკავებს");
+
+    public static Error TaxFreeMinimumNotFound =>
+        Error.Problem(nameof(TaxFreeMinimumNotFound),
+            "გაუქმების თარიღისთვის თანამშრომელს მოქმედი დაუბეგრავი მინიმუმი არ აქვს");
+
+    //ერთ დღეს ერთი ბრძანება: სხვაგვარად არ ჩანს, რომელი მოქმედებს
+    public static Error TaxFreeOrderOfSameDate(string orderNumber)
+    {
+        return Error.Conflict(nameof(TaxFreeOrderOfSameDate),
+            $"თანამშრომელს ამავე თარიღით დაუბეგრავი მინიმუმის ბრძანება უკვე აქვს: № {orderNumber}");
+    }
 
     //ბრძანება მხოლოდ მოსწავლის კონტრაქტის სასწავლო წელში მოქმედებს
     public static Error TuitionDatesOutsideAcademicYear(DateTime startDate, DateTime lastDate)

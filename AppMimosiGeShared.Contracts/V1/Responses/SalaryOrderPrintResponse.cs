@@ -8,6 +8,7 @@ namespace AppMimosiGeShared.Contracts.V1.Responses;
 ///     EmployeeName "სახელი გვარი"-ა. ხელფასის სახე და თანხები დანიშვნისაა (მოხსნისას მოსახსნელი დანიშვნის);
 ///     Assignment… ველები მხოლოდ მოხსნას აქვს, WorkingWeekDayIds (1 = ორშაბათი … 7 = კვირა) კი მხოლოდ დანიშვნას
 ///     Tuition: მხოლოდ სწავლის საფასურის ბრძანებას აქვს (AppMimosiGe#14)
+///     TaxFreeAmount: მხოლოდ დაუბეგრავი მინიმუმის ბრძანებას აქვს (AppMimosiGe#17)
 /// </summary>
 public sealed record SalaryOrderPrintResponse(
     int Id,
@@ -29,4 +30,5 @@ public sealed record SalaryOrderPrintResponse(
     string? AssignmentNumber,
     DateTime? AssignmentIssueDate,
     DateTime? AssignmentOrderDate,
-    SalaryOrderTuitionResponse? Tuition = null);
+    SalaryOrderTuitionResponse? Tuition = null,
+    decimal? TaxFreeAmount = null);

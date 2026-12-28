@@ -3,7 +3,8 @@ using System;
 namespace AppMimosiGeShared.Contracts.V1.Responses;
 
 /// <summary>
-///     უწყისის სტრიქონი (გამოთვლის შედეგი, მხოლოდ საჩვენებელი)
+///     უწყისის სტრიქონი (გამოთვლის შედეგი, მხოლოდ საჩვენებელი). SaTaxFreeAmount: დაუბეგრავი მინიმუმის ფარგლებში
+///     დაუბეგრავი თანხა (AppMimosiGe#17)
 /// </summary>
 public sealed record SalaryLineResponse(
     int SaId,
@@ -19,4 +20,5 @@ public sealed record SalaryLineResponse(
     decimal SaAmountNet,
     DateTime SaMonthDate,
     int? RsQuoteTypeId,
-    decimal SaIndividualIncomeTax);
+    decimal SaIndividualIncomeTax,
+    decimal SaTaxFreeAmount);

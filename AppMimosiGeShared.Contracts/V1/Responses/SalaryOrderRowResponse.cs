@@ -7,6 +7,7 @@ namespace AppMimosiGeShared.Contracts.V1.Responses;
 ///     თანხები მოსახსნელი დანიშვნისაა, AssignmentNumber კი მისი ნომერი; დანიშვნის სტრიქონში Removal… მისი მოხსნაა, თუ
 ///     აქვს. IsLocked: ბრძანებით დათვლილი რომელიმე უწყისის გადარიცხვის თარიღი წარსულშია (D230)
 ///     Tuition: მხოლოდ სწავლის საფასურის ბრძანებას აქვს (AppMimosiGe#14)
+///     TaxFreeAmount: მხოლოდ დაუბეგრავი მინიმუმის ბრძანებას აქვს (AppMimosiGe#17)
 /// </summary>
 public sealed record SalaryOrderRowResponse(
     int Id,
@@ -25,4 +26,5 @@ public sealed record SalaryOrderRowResponse(
     string? RemovalNumber,
     DateTime? RemovalDate,
     bool IsLocked,
-    SalaryOrderTuitionResponse? Tuition = null);
+    SalaryOrderTuitionResponse? Tuition = null,
+    decimal? TaxFreeAmount = null);
